@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # This entire line is ONLY for local testing (where you will still run db)
+      # Render will override this with its own secure URL in Step 5 (Online).
+      DATABASE_URL: postgresql://postgres:makugam3r@db:5432/eduparty_db
+    restart: always
